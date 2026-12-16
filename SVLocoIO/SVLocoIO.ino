@@ -162,8 +162,9 @@ const uint8_t configCodes[20] = {0,15,23,27,31,39,47,55,91,95,103,104,128,129,13
 unsigned long inpTimer[16];            // block delay per cnfg port
 uint8_t blinkRate = 0;                 // default board setting for blinking rate of output ports
 uint16_t blinkDuration = 1000;
-unsigned long currentBlinkMillis = 0;  // use the same time for all LED flashes to keep them synchronized
-unsigned long previousBlinkMillis = 0; // last time LED changed state
+// unsigned long currentBlinkMillis = 0;  // use the same time for all LED flashes to keep them synchronized
+// unsigned long previousBlinkMillis = 0; // last time LED changed state
+unsigned long startBlinkMillis = 0;      // use the same time for all LED flashes to keep them synchronized
 uint8_t blinkState[16];
 
 // other board config options
@@ -605,7 +606,7 @@ void setup()
 
   // Configure the serial port
 #ifdef DEBUG
-  Serial.begin(9600);  // slower for old Nano USB, try 57600 on newer
+  Serial.begin(57600);  // slower for old Nano USB, try 57600 on newer
 
   Serial.print(F("SVLocoIO (GCA50a) v.")); Serial.println(VERSION);
 
@@ -755,7 +756,7 @@ void loop()
   bool hasChanged;
   int currentState;
   static unsigned long IO_timing[8];                   // array[8] with Pulse- or Debounce timing for each IO-port
-  currentBlinkMillis = millis();                       // capture the latest value of millis()
+  // currentBlinkMillis = millis();                       // capture the latest value of millis()
   static byte remember_input[8];                       // remembers which input was active.  After "waittime" the program will reset this input(s)
 
   LocoNet_communication(0);                      // turn off LocoLED when the wait time has expired
